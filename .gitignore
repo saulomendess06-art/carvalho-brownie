@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.openai/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.log
