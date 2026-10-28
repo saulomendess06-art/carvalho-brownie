@@ -8,3 +8,23 @@
 
 /* Enquadramentos das fotos publicadas pela própria Carvalho Brownie. */
 .little-photo img{object-position:40% 72%}.space-small{object-position:27% 67%}
+
+/* Vector icons keep their shape and color on iOS, without emoji substitution. */
+.icon{display:inline-block;width:1em;height:1em;flex-shrink:0;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:1.6;pointer-events:none}
+.tiny-spark{display:flex;flex:0 0 auto;align-items:center;justify-content:center}
+.ticker .icon{display:block}
+.cta-flower{display:block;width:260px;height:260px;font-size:260px;z-index:0}
+.cta-flower>.icon{display:block;width:100%;height:100%;stroke-width:1.1}
+.final-cta>.eyebrow,.final-cta>h2,.final-cta>.button{position:relative;z-index:1}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.header{-webkit-backdrop-filter:blur(14px)}
+dialog{max-height:90vh;max-height:90dvh}
+dialog::backdrop{-webkit-backdrop-filter:blur(5px)}
+.cart-dialog{height:100vh;max-height:100vh;height:100dvh;max-height:100dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+ .cta-flower{width:210px;height:210px;font-size:210px}
+ .field input,.field textarea,.field select,.search input{font-size:16px}
+ .cart-top{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+ .cart-dialog .close-button{top:calc(26px + env(safe-area-inset-top,0px))}
+ .product-dialog,.credits-dialog{max-height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto}
+}
