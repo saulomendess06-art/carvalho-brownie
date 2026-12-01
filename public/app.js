@@ -8,6 +8,7 @@
  const sec=window.OrderSecurity, clean=sec.cleanText;
  let cart = [], category='destaques', currentProduct, productQty=1, toastTimer;
  try { cart=sec.restoreCart(localStorage.getItem('carvalho-cart-v2')||localStorage.getItem('carvalho-cart-v1')||'[]',CATALOG); } catch {}
+ let lastCount=cart.reduce((n,l)=>n+l.qty,0);
  const validLine=line=>sec.validLine(line,CATALOG);
  const getProduct = line => CATALOG.find(p=>p.id===line.id);
  function getPrice(p,choices=[]){let price=p.price;(p.options||[]).forEach((o,i)=>{const v=o.values[choices[i]||0];if(Array.isArray(v))price=v[1];});return price;}
@@ -53,7 +54,7 @@
  }
  function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2300);}
  function renderCart(){
-  const count=cart.reduce((n,l)=>n+l.qty,0);document.querySelectorAll('[data-count]').forEach(e=>e.textContent=count);document.querySelectorAll('[data-total]').forEach(e=>e.textContent=money(subtotal()));$('#mobile-cart').hidden=count===0;$('#cart-empty').hidden=count>0;$('#checkout-form').hidden=count===0;$('#checkout-total').textContent=money(subtotal());
+  const count=cart.reduce((n,l)=>n+l.qty,0);document.querySelectorAll('[data-count]').forEach(e=>e.textContent=count);if(count>lastCount)document.querySelectorAll('[data-count]').forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');});lastCount=count;document.querySelectorAll('[data-total]').forEach(e=>e.textContent=money(subtotal()));$('#mobile-cart').hidden=count===0;$('#cart-empty').hidden=count>0;$('#checkout-form').hidden=count===0;$('#checkout-total').textContent=money(subtotal());
   $('#cart-items').replaceChildren(...cart.map((line,i)=>{
    const p=getProduct(line),row=el('article','cart-line'),description=el('div');description.append(el('h3','',p.name));
    if(variant(line))description.append(el('p','variant',variant(line)));if(line.note)description.append(el('p','line-note','Obs.: '+line.note));
