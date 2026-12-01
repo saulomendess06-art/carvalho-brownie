@@ -28,3 +28,25 @@ dialog::backdrop{-webkit-backdrop-filter:blur(5px)}
  .cart-dialog .close-button{top:calc(26px + env(safe-area-inset-top,0px))}
  .product-dialog,.credits-dialog{max-height:calc(100vh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto}
 }
+/* Animações de entrada e feedback. Usam só transform, opacity e clip-path. Ficam desativadas pelo bloco prefers-reduced-motion acima. */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes slide-up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cart-in{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{opacity:0;transform:translateY(24px) rotate(0deg)}to{opacity:1;transform:translateY(0) rotate(6deg)}}
+.hl{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hl:nth-of-type(2){animation-delay:.12s}
+.hl:nth-of-type(3){animation-delay:.24s}
+.hero-copy>p{animation:rise .8s .4s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-copy>.button{animation:rise .8s .5s cubic-bezier(.2,.7,.2,1) backwards}
+@media(min-width:761px){.steps article:nth-child(2){transition-delay:.15s}.steps article:nth-child(3){transition-delay:.3s}}
+.bump{animation:pop .45s ease}
+.mobile-cart:not([hidden]){animation:slide-up .35s cubic-bezier(.2,.7,.2,1) backwards}
+dialog[open]{animation:dialog-in .28s cubic-bezier(.2,.7,.2,1) backwards}
+.cart-dialog[open]{animation-name:cart-in}
+dialog[open]::backdrop{animation:fade-in .28s backwards}
+.space-photos.visible .space-main{animation:wipe 1s cubic-bezier(.2,.7,.2,1)}
+.space-photos.visible .space-small{animation:settle .9s .35s cubic-bezier(.2,.7,.2,1) backwards}
