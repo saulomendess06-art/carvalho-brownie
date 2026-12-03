@@ -4,5 +4,9 @@
   "main": "dist/server/index.js",
   "compatibility_date": "2026-10-23",
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  // Banco dos produtos. Sem database_id, o Wrangler cria o D1 sozinho no primeiro deploy.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "carvalho-brownie" }
+  ]
 }
