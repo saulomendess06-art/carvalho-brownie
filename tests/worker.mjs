@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import worker from '../dist/server/index.js';
 const fetch=(route='/',options={})=>worker.fetch(new Request('https://site.example'+route,options));
 const policies=JSON.parse(readFileSync(new URL('../build/security-headers.json',import.meta.url),'utf8'));
-for(const route of ['/','/app.js','/security.js','/style.css','/assets/loja.jpg','/.git/config','/.openai/hosting.json','/_headers','/README.md','/scripts/build-secure-site.mjs','/admin','/%2e%2e/.git/config']){
+for(const route of ['/','/app.js','/security.js','/style.css','/assets/loja.jpg','/.git/config','/.openai/hosting.json','/_headers','/README.md','/scripts/build-secure-site.mjs','/admin.html','/%2e%2e/.git/config']){
  const response=await fetch(route);
  assert.equal(response.status,route.startsWith('/assets/')||['/','/app.js','/security.js','/style.css'].includes(route)?200:404,route);
  for(const [name,value] of Object.entries(policies))assert.equal(response.headers.get(name),value,route+': '+name);

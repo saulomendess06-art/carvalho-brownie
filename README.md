@@ -1,4 +1,4 @@
-# Carvalho Brownie
+﻿# Carvalho Brownie
 
 Cardápio para celular com produtos e variações, sacola, retirada ou entrega e resumo do pedido no WhatsApp. O cliente ainda precisa enviar a mensagem no aplicativo. Não há pagamento online, banco de dados ou confirmação automática de pedido.
 
@@ -52,3 +52,28 @@ Fotos e cardápio consultados no perfil da Carvalho Brownie no Google Maps em 23
 Fotos e identidade visual continuam pertencendo aos respectivos titulares; este repositório não concede licença sobre esses materiais. Confirme com a empresa o catálogo, preços, telefone e condições de entrega antes de operar como canal oficial.
 
 https://www.google.com/maps/search/?api=1&query=Carvalho+Brownie+Carnaiba
+
+
+## Painel de administração (/admin)
+
+A Carvalho cadastra, edita e exclui produtos em `https://SEU-SITE/admin`, com usuário e senha.
+
+- Os produtos ficam em um banco Cloudflare D1 (binding `DB`). Na primeira vez que ela entrar, os 21 produtos de `public/catalog.js` são copiados para o banco. Depois disso, o site público lê do banco. Se o banco ainda não foi usado, o site continua usando `catalog.js`.
+- Sessão por cookie assinado (`HttpOnly`, `Secure`, `SameSite=Strict`, 8 h). Bloqueio por 15 min após 5 tentativas erradas por IP.
+- A senha **nunca** vai para o repositório. Ela é um segredo do Worker.
+
+### Configurar (uma vez)
+
+No painel da Cloudflare: Workers & Pages → carvalho-brownie → Settings → Variables and Secrets, e adicione:
+
+| Nome | Tipo | Valor |
+| --- | --- | --- |
+| `ADMIN_USER` | Texto | nome de usuário da Carvalho (ex.: carvalho) |
+| `ADMIN_PASSWORD` | Segredo | senha forte (12+ caracteres) |
+| `SESSION_SECRET` | Segredo | texto aleatório com 32+ caracteres |
+
+Pelo terminal, o equivalente é `npx wrangler secret put ADMIN_PASSWORD` (e o mesmo para os outros).
+O banco D1 é criado automaticamente no primeiro deploy (veja `wrangler.jsonc`).
+Para trocar a senha, altere `ADMIN_PASSWORD`. Para deslogar todos, altere `SESSION_SECRET`.
+
+Observação: o painel não envia fotos. Cada produto usa uma das ilustrações do site (brownie, taça, salgado, refeição, bebida).

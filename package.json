@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "node scripts/build-secure-site.mjs",
-    "test": "node tests/security.mjs && node tests/verify.mjs && node tests/worker.mjs && node tests/store-config.mjs",
+    "test": "node tests/security.mjs && node tests/verify.mjs && node tests/worker.mjs && node tests/admin.mjs && node tests/store-config.mjs",
     "check": "npm run build && npm test",
     "dev": "npm run build && wrangler dev",
     "deploy": "npm run check && wrangler deploy"
