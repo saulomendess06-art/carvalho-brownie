@@ -34,7 +34,8 @@ assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(
 assert.match(html,/script-src 'self'/);assert.ok(!html.includes("'unsafe-inline'")&&!html.includes("'unsafe-eval'"));
 assert.match(html,/form-action 'none'/);assert.match(headers,/frame-ancestors 'none'/);assert.match(headers,/X-Content-Type-Options: nosniff/);
 assert.match(headers,/X-Frame-Options: DENY/);assert.match(headers,/Referrer-Policy: no-referrer/);
-for(const name of ['store.js','catalog.js','security.js','app.js','style.css']){
+assert.ok(/<script src="catalog\.js" defer><\/script>/.test(html),'catalog.js is dynamic and must not carry a fixed digest');
+for(const name of ['store.js','security.js','app.js','style.css']){
  const digest='sha384-'+createHash('sha384').update(read('public/'+name)).digest('base64');
  const tag=html.match(new RegExp('<(?:script|link)[^>]*(?:src|href)="'+name.replace('.','\\.')+'"[^>]*>'))?.[0];
  assert.ok(tag?.includes('integrity="'+digest+'"'),'Integrity mismatch: '+name);

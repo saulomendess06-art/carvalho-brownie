@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Administração · Carvalho Brownie</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="login-view" hidden>
+      <h1>Carvalho Brownie</h1>
+      <p class="muted">Área do administrador</p>
+      <form id="login-form" autocomplete="on">
+        <label>Usuário<input id="login-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="100"></label>
+        <label>Senha<input id="login-password" type="password" autocomplete="current-password" required maxlength="200"></label>
+        <p id="login-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="primary">Entrar</button>
+      </form>
+    </section>
+
+    <section id="list-view" hidden>
+      <header class="bar">
+        <h1>Produtos</h1>
+        <div>
+          <button type="button" id="new-product" class="primary">Novo produto</button>
+          <button type="button" id="logout">Sair</button>
+        </div>
+      </header>
+      <p id="list-message" class="muted" role="status"></p>
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Destaque</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section id="edit-view" hidden>
+      <header class="bar"><h1 id="edit-title">Novo produto</h1></header>
+      <form id="product-form">
+        <label>Nome<input id="f-name" required maxlength="80"></label>
+        <label>Categoria
+          <select id="f-cat">
+            <option value="doces">Doces &amp; brownies</option>
+            <option value="salgados">Salgados</option>
+            <option value="refeicoes">Refeições</option>
+            <option value="bebidas">Bebidas</option>
+          </select>
+        </label>
+        <label>Preço (R$)<input id="f-price" inputmode="decimal" required placeholder="22,00"></label>
+        <p class="hint">Se o produto tem opções com preços diferentes, informe aqui o menor preço (aparece como "a partir de").</p>
+        <label>Descrição<textarea id="f-desc" required maxlength="300" rows="3"></textarea></label>
+        <label>Resumo curto no card (opcional)<input id="f-short" maxlength="80"></label>
+        <label>Etiqueta (opcional)<input id="f-tag" maxlength="30" placeholder="Para adoçar"></label>
+        <label>Ilustração
+          <select id="f-art">
+            <option value="brownie">Brownie</option>
+            <option value="sweet">Taça / sobremesa</option>
+            <option value="savory">Salgado</option>
+            <option value="meal">Refeição</option>
+            <option value="drink">Bebida</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="f-featured"> Mostrar em "Destaques"</label>
+
+        <fieldset>
+          <legend>Opções (sabor, tamanho, recheio...)</legend>
+          <p class="hint">Um valor por linha. Para mudar o preço, escreva <code>Nome ; preço</code>, por exemplo <code>Carne ; 28,00</code>.</p>
+          <div id="groups"></div>
+          <button type="button" id="add-group">Adicionar grupo de opções</button>
+        </fieldset>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="primary">Salvar</button>
+          <button type="button" id="cancel-edit">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

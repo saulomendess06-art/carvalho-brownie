@@ -1,4 +1,4 @@
-# Carvalho Brownie
+﻿# Carvalho Brownie
 
 Cardápio para celular com produtos e variações, sacola, retirada ou entrega e resumo do pedido no WhatsApp. O cliente ainda precisa enviar a mensagem no aplicativo. Não há pagamento online, banco de dados ou confirmação automática de pedido.
 
@@ -56,7 +56,7 @@ https://www.google.com/maps/search/?api=1&query=Carvalho+Brownie+Carnaiba
 
 ## Painel de administração (/admin)
 
-A Carvalho cadastra, edita e exclui produtos em `https://SEU-SITE/admin`, com e-mail e senha.
+A Carvalho cadastra, edita e exclui produtos em `https://SEU-SITE/admin`, com usuário e senha.
 
 - Os produtos ficam em um banco Cloudflare D1 (binding `DB`). Na primeira vez que ela entrar, os 21 produtos de `public/catalog.js` são copiados para o banco. Depois disso, o site público lê do banco. Se o banco ainda não foi usado, o site continua usando `catalog.js`.
 - Sessão por cookie assinado (`HttpOnly`, `Secure`, `SameSite=Strict`, 8 h). Bloqueio por 15 min após 5 tentativas erradas por IP.
@@ -68,7 +68,7 @@ No painel da Cloudflare: Workers & Pages → carvalho-brownie → Settings → V
 
 | Nome | Tipo | Valor |
 | --- | --- | --- |
-| `ADMIN_EMAIL` | Texto | e-mail de login da Carvalho |
+| `ADMIN_USER` | Texto | nome de usuário da Carvalho (ex.: carvalho) |
 | `ADMIN_PASSWORD` | Segredo | senha forte (12+ caracteres) |
 | `SESSION_SECRET` | Segredo | texto aleatório com 32+ caracteres |
 
